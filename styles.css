@@ -265,11 +265,7 @@ a {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(247, 247, 245, 0.74) 0%,
-    rgba(247, 247, 245, 0.54) 100%
-  );
+  background: rgba(247, 247, 245, 0.32);
   pointer-events: none;
 }
 
@@ -279,9 +275,16 @@ a {
 }
 
 .hero-content {
-  max-width: 760px;
+  max-width: 740px;
   margin-inline: auto;
   text-align: center;
+  background-color: rgba(247, 247, 245, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 28px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 36px rgba(17, 18, 20, 0.08);
 }
 
 .hero-badge {
@@ -292,9 +295,9 @@ a {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
-  background-color: rgba(232, 74, 39, 0.1);
-  padding: 6px 12px;
+  color: var(--accent-dark);
+  background-color: #FCECE8;
+  padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 18px;
 }
@@ -659,6 +662,10 @@ a {
 
   .hero {
     padding: 64px 0 58px;
+  }
+
+  .hero-content {
+    padding: 40px 44px;
   }
 
   .footer-btn {
