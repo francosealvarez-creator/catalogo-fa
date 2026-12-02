@@ -257,21 +257,19 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: grayscale(100%) contrast(1.08);
-  opacity: 0.42;
-}
-
-.hero-collage-item--desktop {
-  display: none;
+  filter: grayscale(100%) contrast(1.1);
+  opacity: 0.85;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(247, 247, 245, 0.78) 0%, rgba(247, 247, 245, 0.9) 72%),
-    linear-gradient(180deg, rgba(247, 247, 245, 0.75) 0%, rgba(247, 247, 245, 0.92) 100%);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(247, 247, 245, 0.74) 0%,
+    rgba(247, 247, 245, 0.54) 100%
+  );
   pointer-events: none;
 }
 
@@ -309,15 +307,17 @@ a {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--text-primary);
+  text-shadow: 0 2px 14px rgba(247, 247, 245, 0.95);
   margin-bottom: 16px;
 }
 
 .hero-subtitle {
   font-size: clamp(1.02rem, 2.5vw, 1.22rem);
-  color: var(--text-secondary);
-  font-weight: 500;
+  color: var(--text-primary);
+  font-weight: 600;
   max-width: 540px;
   margin-inline: auto;
+  text-shadow: 0 1px 10px rgba(247, 247, 245, 0.95);
   margin-bottom: 28px;
 }
 
@@ -676,13 +676,9 @@ a {
   }
 
   .hero-collage {
-    grid-template-columns: 1.35fr 1fr 1fr 0.95fr 0.95fr;
+    grid-template-columns: 1.25fr 1fr 1fr;
     gap: 8px;
     padding: 8px;
-  }
-
-  .hero-collage-item--desktop {
-    display: block;
   }
 
   .category-section {
