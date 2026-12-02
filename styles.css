@@ -228,11 +228,56 @@ a {
 
 .hero {
   position: relative;
-  padding: 48px 0 44px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(232, 74, 39, 0.08), transparent 60%),
-    linear-gradient(180deg, var(--bg) 0%, #EFEFEB 100%);
+  padding: 56px 0 52px;
+  background-color: var(--bg);
   border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero-collage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr;
+  gap: 6px;
+  padding: 6px;
+  pointer-events: none;
+}
+
+.hero-collage-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.hero-collage-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%) contrast(1.08);
+  opacity: 0.42;
+}
+
+.hero-collage-item--desktop {
+  display: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(247, 247, 245, 0.78) 0%, rgba(247, 247, 245, 0.9) 72%),
+    linear-gradient(180deg, rgba(247, 247, 245, 0.75) 0%, rgba(247, 247, 245, 0.92) 100%);
+  pointer-events: none;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
@@ -628,6 +673,16 @@ a {
 
   .mobile-nav {
     display: none;
+  }
+
+  .hero-collage {
+    grid-template-columns: 1.35fr 1fr 1fr 0.95fr 0.95fr;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .hero-collage-item--desktop {
+    display: block;
   }
 
   .category-section {
