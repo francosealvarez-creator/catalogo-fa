@@ -60,7 +60,7 @@ const CATALOG_CATEGORIES = [
       {
         id: 'munequeras-toalla-15cm',
         name: 'Muñequeras de Toalla – 15 cm',
-        price: '$16.000',
+        price: '$14.000',
         image: 'assets/img/munequeras-toalla.jpg',
         imageAlt: 'Muñequeras de Toalla – 15 cm - CATÁLOGO FA',
         whatsappSubject: 'las Muñequeras de Toalla – 15 cm',
