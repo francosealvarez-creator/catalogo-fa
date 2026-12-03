@@ -204,7 +204,7 @@ function renderCatalog() {
 
   const fragment = document.createDocumentFragment();
 
-  CATALOG_CATEGORIES.forEach((category) => {
+  CATALOG_CATEGORIES.forEach((category, index) => {
     const section = document.createElement('section');
     section.className = 'category-section';
     section.id = category.id;
@@ -213,25 +213,29 @@ function renderCatalog() {
     const header = document.createElement('div');
     header.className = 'category-header';
 
-    const titleWrap = document.createElement('div');
-    titleWrap.className = 'category-title-wrap';
+    const titleGroup = document.createElement('div');
+    titleGroup.className = 'category-title-group';
 
-    const accentBar = document.createElement('span');
-    accentBar.className = 'category-accent-bar';
-    accentBar.setAttribute('aria-hidden', 'true');
+    const sectionTag = document.createElement('span');
+    sectionTag.className = 'category-tag';
+    sectionTag.textContent = `${String(index + 1).padStart(2, '0')} / ${category.title}`;
 
     const heading = document.createElement('h2');
     heading.className = 'category-title';
     heading.id = `heading-${category.id}`;
     heading.textContent = category.title;
 
-    titleWrap.append(accentBar, heading);
+    const purpleBar = document.createElement('span');
+    purpleBar.className = 'category-purple-bar';
+    purpleBar.setAttribute('aria-hidden', 'true');
+
+    titleGroup.append(sectionTag, heading, purpleBar);
 
     const count = document.createElement('span');
     count.className = 'category-count';
     count.textContent = `${category.products.length} productos`;
 
-    header.append(titleWrap, count);
+    header.append(titleGroup, count);
 
     const grid = document.createElement('div');
     grid.className = 'product-grid';
